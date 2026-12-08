@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DuitKeluarga - More</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#001d31",
+            "error": "#ba1a1a",
+            "on-background": "#181c1c",
+            "inverse-surface": "#2d3130",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eef1f0",
+            "primary-fixed-dim": "#80d5cb",
+            "tertiary-fixed-dim": "#ffb598",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#d7dbd9",
+            "background": "#f7faf8",
+            "surface": "#f7faf8",
+            "on-error-container": "#93000a",
+            "tertiary": "#7f4025",
+            "primary-container": "#0f766e",
+            "tertiary-fixed": "#ffdbce",
+            "surface-tint": "#006a63",
+            "surface-bright": "#f7faf8",
+            "on-surface-variant": "#3e4947",
+            "secondary-fixed": "#cce5ff",
+            "outline-variant": "#bdc9c6",
+            "secondary": "#006398",
+            "on-primary-fixed-variant": "#00504a",
+            "on-tertiary-fixed-variant": "#72361b",
+            "surface-container-high": "#e5e9e7",
+            "on-surface": "#181c1c",
+            "surface-container-low": "#f1f4f3",
+            "surface-container": "#ebefed",
+            "on-primary-fixed": "#00201d",
+            "status-on-track": "#059669",
+            "on-tertiary-container": "#ffe5db",
+            "status-over-budget": "#DC2626",
+            "secondary-fixed-dim": "#93ccff",
+            "surface-variant": "#e0e3e1",
+            "on-secondary": "#ffffff",
+            "outline": "#6e7977",
+            "primary-fixed": "#9cf2e8",
+            "on-primary-container": "#a3faef",
+            "on-secondary-fixed-variant": "#004b73",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#80d5cb",
+            "on-tertiary-fixed": "#370e00",
+            "status-watch": "#D97706",
+            "on-secondary-container": "#00476e",
+            "surface-container-highest": "#e0e3e1",
+            "tertiary-container": "#9c573a",
+            "primary": "#005c55",
+            "status-almost-full": "#EA580C",
+            "secondary-container": "#5bb8fe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background: linear-gradient(155deg, #f7faf8 0%, #eaf6f4 55%, #f1f4f3 100%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 4px 20px -2px rgba(15, 118, 110, 0.06);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="max-w-3xl mx-auto flex justify-between items-center w-full px-4 h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary dark:text-inverse-primary">
+<span class="material-symbols-outlined" data-icon="family_restroom">family_restroom</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight leading-tight">DuitKeluarga</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Keluarga Ahmad</span>
+</div>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/25 text-primary font-label-sm text-label-sm">
+        Admin
+      </span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-3xl mx-auto px-4 pt-5 pb-24 space-y-6">
+<!-- User Profile Frosted Glass Card -->
+<section class="glass-card rounded-2xl p-4 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm shrink-0 shadow-sm">
+          A
+        </div>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<h1 class="font-title-md text-title-md text-on-surface truncate">Ahmad</h1>
+<span class="text-on-surface-variant font-body-sm text-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/60 px-2 py-0.5 rounded-full">Admin</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant truncate mt-0.5">ahmad@keluarga.my</p>
+</div>
+</div>
+<button aria-label="Edit profile" class="w-11 h-11 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-98 transition-all duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</section>
+<!-- Insights & Household -->
+<section class="space-y-2.5">
+<h2 class="px-1 font-label-md text-label-md text-on-surface-variant">Insights &amp; Household</h2>
+<div class="glass-card rounded-2xl divide-y divide-outline-variant/40 overflow-hidden">
+<button class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-container/50 active:scale-98 transition-all duration-200 text-left" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Reports &amp; Analytics</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Monthly spending &amp; category trends</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-container/50 active:scale-98 transition-all duration-200 text-left" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed/70 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="group_add">group_add</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Family &amp; Invites</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Manage 4 household members</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-container/50 active:scale-98 transition-all duration-200 text-left" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed/70 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Budget Limits &amp; Alerts</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Thresholds &amp; overspend warnings</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Preferences -->
+<section class="space-y-2.5">
+<h2 class="px-1 font-label-md text-label-md text-on-surface-variant">Preferences</h2>
+<div class="glass-card rounded-2xl divide-y divide-outline-variant/40 overflow-hidden">
+<button class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-container/50 active:scale-98 transition-all duration-200 text-left" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Categories</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Customize icons &amp; expense groups</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="w-full px-4 py-3.5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed/70 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="translate">translate</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Language</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">App display language</p>
+</div>
+</div>
+<div aria-label="Language selection" class="inline-flex items-center p-1 rounded-full glass-pill" role="group">
+<button class="lang-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary transition-all duration-200" data-lang="EN" type="button">EN</button>
+<button class="lang-btn px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-200" data-lang="BM" type="button">BM</button>
+</div>
+</div>
+<div class="w-full px-4 py-3.5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed/70 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="contrast">contrast</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Appearance</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Theme preference</p>
+</div>
+</div>
+<div aria-label="Appearance selection" class="inline-flex items-center p-1 rounded-full glass-pill" role="group">
+<button class="theme-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary transition-all duration-200" data-theme="Light" type="button">Light</button>
+<button class="theme-btn px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all duration-200" data-theme="Dark" type="button">Dark</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Security & Data -->
+<section class="space-y-2.5">
+<h2 class="px-1 font-label-md text-label-md text-on-surface-variant">Security &amp; Data</h2>
+<div class="glass-card rounded-2xl divide-y divide-outline-variant/40 overflow-hidden">
+<button class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-container/50 active:scale-98 transition-all duration-200 text-left" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Audit Log</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Recent household activity</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-container/50 active:scale-98 transition-all duration-200 text-left" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed/70 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Export CSV</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Download all family transactions</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-error-container/30 active:scale-98 transition-all duration-200 text-left" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-error-container/70 text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-error">Sign Out</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Log out of this device</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-lg shadow-lg dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-label-sm font-label-sm">Transactions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="text-label-sm font-label-sm">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-label-sm font-label-sm">Learn</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary dark:text-on-primary rounded-full px-3 py-1.5 active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="text-label-sm font-label-sm">More</span>
+</a>
+</nav>
+<script>
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-btn').forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+  </script>
+</body></html>

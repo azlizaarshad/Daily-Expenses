@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DuitKeluarga - Reports</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#5bb8fe",
+            "surface-container-high": "#e5e9e7",
+            "on-secondary-fixed-variant": "#004b73",
+            "tertiary-container": "#9c573a",
+            "primary": "#005c55",
+            "status-on-track": "#059669",
+            "on-background": "#181c1c",
+            "on-primary-fixed-variant": "#00504a",
+            "secondary-fixed-dim": "#93ccff",
+            "surface": "#f7faf8",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb598",
+            "secondary-fixed": "#cce5ff",
+            "on-surface-variant": "#3e4947",
+            "surface-container-highest": "#e0e3e1",
+            "error": "#ba1a1a",
+            "surface-tint": "#006a63",
+            "on-primary-fixed": "#00201d",
+            "on-tertiary-fixed-variant": "#72361b",
+            "status-almost-full": "#EA580C",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#ebefed",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "tertiary": "#7f4025",
+            "on-secondary-fixed": "#001d31",
+            "on-surface": "#181c1c",
+            "surface-dim": "#d7dbd9",
+            "on-tertiary-container": "#ffe5db",
+            "primary-container": "#0f766e",
+            "secondary": "#006398",
+            "primary-fixed": "#9cf2e8",
+            "inverse-surface": "#2d3130",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eef1f0",
+            "outline": "#6e7977",
+            "on-primary-container": "#a3faef",
+            "background": "#f7faf8",
+            "tertiary-fixed": "#ffdbce",
+            "inverse-primary": "#80d5cb",
+            "status-over-budget": "#DC2626",
+            "on-secondary-container": "#00476e",
+            "surface-variant": "#e0e3e1",
+            "surface-bright": "#f7faf8",
+            "on-primary": "#ffffff",
+            "status-watch": "#D97706",
+            "on-tertiary-fixed": "#370e00",
+            "outline-variant": "#bdc9c6",
+            "primary-fixed-dim": "#80d5cb",
+            "surface-container-low": "#f1f4f3",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 4px 20px -2px rgba(15, 118, 110, 0.06);
+    }
+    .glass-btn {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen bg-gradient-to-br from-surface via-surface-container-low to-primary-fixed/20 text-on-surface font-body-md antialiased pb-24 md:pb-12">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="max-w-[1120px] mx-auto flex justify-between items-center w-full px-4 h-16">
+<!-- Brand / Leading -->
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="family_restroom">family_restroom</span>
+<span class="text-headline-md font-headline-md font-bold tracking-tight text-primary dark:text-inverse-primary">DuitKeluarga</span>
+</div>
+<!-- Desktop Navigation Cluster (Hidden on Mobile) -->
+<nav aria-label="Main navigation" class="hidden md:flex items-center gap-2">
+<a class="px-3.5 py-2 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">Home</a>
+<a class="px-3.5 py-2 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">Transactions</a>
+<a class="px-3.5 py-2 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">Add</a>
+<a class="px-3.5 py-2 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">Learn</a>
+<a class="px-3.5 py-2 rounded-full text-label-lg font-label-lg bg-primary-container text-on-primary-container font-bold transition-all duration-200" href="#">More</a>
+</nav>
+<!-- Trailing Action -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-primary dark:text-inverse-primary text-label-sm font-label-sm hover:bg-surface-container active:scale-98 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">shield_person</span>
+<span>Parent</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+<!-- Page Header: Reports + Month Selector + Export CSV -->
+<section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Reports</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Monthly household spending &amp; category insights</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Month Selector -->
+<div class="relative">
+<button class="glass-btn flex items-center gap-2 px-4 h-11 rounded-lg text-primary font-label-lg text-label-lg active:scale-98 transition-all duration-200" id="monthSelectorBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span id="selectedMonthLabel">December 2026</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<!-- Export CSV Glass Button -->
+<button class="glass-btn flex items-center gap-2 px-4 h-11 rounded-lg text-primary font-label-lg text-label-lg hover:bg-surface-container-lowest active:scale-98 transition-all duration-200" id="exportCsvBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</section>
+<!-- Summary Glass Card -->
+<section class="glass-card rounded-xl p-5 sm:p-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Monthly Budget Summary</p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">December 2026</h2>
+</div>
+</div>
+<!-- Status Badge: Watch -->
+<div class="inline-flex items-center gap-1.5 self-start md:self-auto px-3 py-1.5 rounded-full bg-status-watch/10 border border-status-watch/25 text-status-watch">
+<span class="w-2 h-2 rounded-full bg-status-watch"></span>
+<span class="font-label-sm text-label-sm">Watch • 71.7% used</span>
+</div>
+</div>
+<!-- 3 Key Metrics -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+<div class="bg-surface-container-lowest/70 rounded-xl p-4 border border-outline-variant/30">
+<p class="font-label-md text-label-md text-on-surface-variant">Spent</p>
+<p class="font-display-lg-mobile sm:font-headline-lg text-display-lg-mobile sm:text-headline-lg text-on-surface tabular-nums mt-1">RM 2,150.00</p>
+</div>
+<div class="bg-surface-container-lowest/70 rounded-xl p-4 border border-outline-variant/30">
+<p class="font-label-md text-label-md text-on-surface-variant">Limit</p>
+<p class="font-display-lg-mobile sm:font-headline-lg text-display-lg-mobile sm:text-headline-lg text-on-surface tabular-nums mt-1">RM 3,000.00</p>
+</div>
+<div class="bg-surface-container-lowest/70 rounded-xl p-4 border border-outline-variant/30">
+<p class="font-label-md text-label-md text-on-surface-variant">Remaining</p>
+<p class="font-display-lg-mobile sm:font-headline-lg text-display-lg-mobile sm:text-headline-lg text-primary tabular-nums mt-1">RM 850.00</p>
+</div>
+</div>
+<!-- Linear Progress Bar -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Budget Utilization</span>
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums">71.7%</span>
+</div>
+<div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-status-watch rounded-full transition-all duration-500" style="width: 71.7%;"></div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Category Breakdown + Daily Spending Trend -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Category Breakdown Glass Card (5 cols) -->
+<section class="glass-card rounded-xl p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Category Breakdown</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Share of RM 2,150.00 spent</p>
+</div>
+<span class="material-symbols-outlined text-primary">pie_chart</span>
+</div>
+<!-- Donut Chart -->
+<div class="flex items-center justify-center my-4">
+<div class="relative w-48 h-48">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<!-- Background ring -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#e5e9e7" stroke-width="14"></circle>
+<!-- Groceries 35% (circumference = 238.76, 35% = 83.57) -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#005c55" stroke-dasharray="83.57 238.76" stroke-dashoffset="0" stroke-width="14"></circle>
+<!-- Dining & Mamak 25% (25% = 59.69) -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#006398" stroke-dasharray="59.69 238.76" stroke-dashoffset="-83.57" stroke-width="14"></circle>
+<!-- Utilities 20% (20% = 47.75) -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#5bb8fe" stroke-dasharray="47.75 238.76" stroke-dashoffset="-143.26" stroke-width="14"></circle>
+<!-- Transport 12% (12% = 28.65) -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#D97706" stroke-dasharray="28.65 238.76" stroke-dashoffset="-191.01" stroke-width="14"></circle>
+<!-- Others 8% (8% = 19.10) -->
+<circle cx="50" cy="50" fill="none" r="38" stroke="#7f4025" stroke-dasharray="19.10 238.76" stroke-dashoffset="-219.66" stroke-width="14"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total</span>
+<span class="font-title-md text-title-md text-on-surface tabular-nums">RM 2,150</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="space-y-2.5 mt-2">
+<div class="flex items-center justify-between text-body-md">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-body-md text-on-surface">Groceries</span>
+</div>
+<span class="font-label-lg text-on-surface tabular-nums">35%</span>
+</div>
+<div class="flex items-center justify-between text-body-md">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-body-md text-on-surface">Dining &amp; Mamak</span>
+</div>
+<span class="font-label-lg text-on-surface tabular-nums">25%</span>
+</div>
+<div class="flex items-center justify-between text-body-md">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="font-body-md text-on-surface">Utilities</span>
+</div>
+<span class="font-label-lg text-on-surface tabular-nums">20%</span>
+</div>
+<div class="flex items-center justify-between text-body-md">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-status-watch"></span>
+<span class="font-body-md text-on-surface">Transport</span>
+</div>
+<span class="font-label-lg text-on-surface tabular-nums">12%</span>
+</div>
+<div class="flex items-center justify-between text-body-md">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="font-body-md text-on-surface">Others</span>
+</div>
+<span class="font-label-lg text-on-surface tabular-nums">8%</span>
+</div>
+</div>
+</section>
+<!-- Daily Spending Trend Glass Card (7 cols) -->
+<section class="glass-card rounded-xl p-5 sm:p-6 lg:col-span-7 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Daily Spending Trend</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">December 1 – 21, 2026 (Avg. RM 102.38/day)</p>
+</div>
+<span class="material-symbols-outlined text-primary">monitoring</span>
+</div>
+<!-- Smooth Area / Line Chart SVG -->
+<div class="w-full overflow-hidden my-2">
+<svg class="w-full h-56 overflow-visible" viewbox="0 0 600 220">
+<defs>
+<lineargradient id="trendGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0f766e" stop-opacity="0.28"></stop>
+<stop offset="100%" stop-color="#0f766e" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Gridlines -->
+<line stroke="#bdc9c6" stroke-dasharray="4 4" stroke-width="1" x1="40" x2="585" y1="30" y2="30"></line>
+<line stroke="#bdc9c6" stroke-dasharray="4 4" stroke-width="1" x1="40" x2="585" y1="80" y2="80"></line>
+<line stroke="#bdc9c6" stroke-dasharray="4 4" stroke-width="1" x1="40" x2="585" y1="130" y2="130"></line>
+<line stroke="#bdc9c6" stroke-width="1" x1="40" x2="585" y1="180" y2="180"></line>
+<!-- Y-Axis Labels -->
+<text fill="#3e4947" font-family="Inter" font-size="11" x="0" y="34">RM 200</text>
+<text fill="#3e4947" font-family="Inter" font-size="11" x="0" y="84">RM 140</text>
+<text fill="#3e4947" font-family="Inter" font-size="11" x="0" y="134">RM 80</text>
+<text fill="#3e4947" font-family="Inter" font-size="11" x="0" y="184">RM 0</text>
+<!-- Area Fill -->
+<path d="M 45 148 C 80 120, 110 90, 145 112 C 180 134, 210 60, 245 78 C 280 96, 310 140, 345 115 C 380 90, 410 42, 445 64 C 480 86, 510 125, 545 95 L 580 82 L 580 180 L 45 180 Z" fill="url(#trendGradient)"></path>
+<!-- Smooth Line -->
+<path d="M 45 148 C 80 120, 110 90, 145 112 C 180 134, 210 60, 245 78 C 280 96, 310 140, 345 115 C 380 90, 410 42, 445 64 C 480 86, 510 125, 545 95 L 580 82" fill="none" stroke="#005c55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Highlight Data Points -->
+<circle cx="145" cy="112" fill="#ffffff" r="4" stroke="#005c55" stroke-width="2.5"></circle>
+<circle cx="245" cy="78" fill="#ffffff" r="4" stroke="#005c55" stroke-width="2.5"></circle>
+<circle cx="445" cy="64" fill="#0f766e" r="5" stroke="#ffffff" stroke-width="2"></circle>
+<circle cx="580" cy="82" fill="#ffffff" r="4" stroke="#005c55" stroke-width="2.5"></circle>
+<!-- X-Axis Labels -->
+<text fill="#3e4947" font-family="Inter" font-size="11" x="45" y="202">1 Dec</text>
+<text fill="#3e4947" font-family="Inter" font-size="11" x="175" y="202">7 Dec</text>
+<text fill="#3e4947" font-family="Inter" font-size="11" x="310" y="202">14 Dec</text>
+<text fill="#3e4947" font-family="Inter" font-size="11" x="445" y="202">18 Dec</text>
+<text fill="#3e4947" font-family="Inter" font-size="11" x="550" y="202">21 Dec</text>
+</svg>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-outline-variant/40 text-body-sm text-on-surface-variant">
+<span>Peak day: <strong class="text-on-surface">18 Dec (RM 168.50)</strong></span>
+<span>Lowest day: <strong class="text-on-surface">1 Dec (RM 42.00)</strong></span>
+</div>
+</section>
+</div>
+<!-- Spending by Member Glass Card -->
+<section class="glass-card rounded-xl p-5 sm:p-6">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Spending by Member</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Household contributions for December 2026</p>
+</div>
+<span class="material-symbols-outlined text-primary">group</span>
+</div>
+<div class="space-y-5">
+<!-- Ahmad -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-lg text-label-lg">A</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Ahmad</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Parent • 52.1% of total</p>
+</div>
+</div>
+<p class="font-title-md text-title-md text-on-surface tabular-nums">RM 1,120.00</p>
+</div>
+<div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 52.1%;"></div>
+</div>
+</div>
+<!-- Siti -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-lg text-label-lg">S</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Siti</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Parent • 36.3% of total</p>
+</div>
+</div>
+<p class="font-title-md text-title-md text-on-surface tabular-nums">RM 780.00</p>
+</div>
+<div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 36.3%;"></div>
+</div>
+</div>
+<!-- Aiman -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label-lg text-label-lg">A</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Aiman</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Teen • 11.6% of total</p>
+</div>
+</div>
+<p class="font-title-md text-title-md text-on-surface tabular-nums">RM 250.00</p>
+</div>
+<div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 11.6%;"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-lg shadow-lg dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="receipt_long">receipt_long</span>
+<span class="text-label-sm font-label-sm mt-0.5">Transactions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[24px] text-primary" data-icon="add_circle">add_circle</span>
+<span class="text-label-sm font-label-sm mt-0.5">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="school">school</span>
+<span class="text-label-sm font-label-sm mt-0.5">Learn</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary dark:text-on-primary rounded-full px-3 py-1.5 active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="more_horiz">more_horiz</span>
+<span class="text-label-sm font-label-sm mt-0.5">More</span>
+</a>
+</nav>
+<!-- Subtle Interactive Feedback Script -->
+<script>
+    document.getElementById('exportCsvBtn').addEventListener('click', function () {
+      const btn = this;
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Exported!</span>';
+      setTimeout(() => {
+        btn.innerHTML = originalHtml;
+      }, 1800);
+    });
+  </script>
+</body></html>

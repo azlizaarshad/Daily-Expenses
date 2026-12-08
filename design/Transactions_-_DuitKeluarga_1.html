@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DuitKeluarga - Transactions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#5bb8fe",
+            "surface-container-high": "#e5e9e7",
+            "on-secondary-fixed-variant": "#004b73",
+            "tertiary-container": "#9c573a",
+            "primary": "#005c55",
+            "status-on-track": "#059669",
+            "on-background": "#181c1c",
+            "on-primary-fixed-variant": "#00504a",
+            "secondary-fixed-dim": "#93ccff",
+            "surface": "#f7faf8",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb598",
+            "secondary-fixed": "#cce5ff",
+            "on-surface-variant": "#3e4947",
+            "surface-container-highest": "#e0e3e1",
+            "error": "#ba1a1a",
+            "surface-tint": "#006a63",
+            "on-primary-fixed": "#00201d",
+            "on-tertiary-fixed-variant": "#72361b",
+            "status-almost-full": "#EA580C",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#ebefed",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "tertiary": "#7f4025",
+            "on-secondary-fixed": "#001d31",
+            "on-surface": "#181c1c",
+            "surface-dim": "#d7dbd9",
+            "on-tertiary-container": "#ffe5db",
+            "primary-container": "#0f766e",
+            "secondary": "#006398",
+            "primary-fixed": "#9cf2e8",
+            "inverse-surface": "#2d3130",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eef1f0",
+            "outline": "#6e7977",
+            "on-primary-container": "#a3faef",
+            "background": "#f7faf8",
+            "tertiary-fixed": "#ffdbce",
+            "inverse-primary": "#80d5cb",
+            "status-over-budget": "#DC2626",
+            "on-secondary-container": "#00476e",
+            "surface-variant": "#e0e3e1",
+            "surface-bright": "#f7faf8",
+            "on-primary": "#ffffff",
+            "status-watch": "#D97706",
+            "on-tertiary-fixed": "#370e00",
+            "outline-variant": "#bdc9c6",
+            "primary-fixed-dim": "#80d5cb",
+            "surface-container-low": "#f1f4f3",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gradient-to-br from-surface via-surface-container-low to-primary-fixed/25 text-on-surface min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="max-w-5xl mx-auto flex justify-between items-center w-full px-4 h-16">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-primary-container/15 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">family_restroom</span>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">DuitKeluarga</span>
+</div>
+<!-- Desktop Navigation Cluster -->
+<nav class="hidden md:flex items-center gap-1">
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label-lg text-label-lg bg-primary-container text-on-primary-container font-bold active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Transactions</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Add</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span>Learn</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+<span>More</span>
+</a>
+</nav>
+<!-- Trailing Action -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest/70 backdrop-blur-sm border border-outline-variant/40 text-primary font-label-lg text-label-lg hover:bg-surface-container active:scale-98 transition-all duration-200" type="button">
+<span class="w-2 h-2 rounded-full bg-status-on-track"></span>
+<span>Parent</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-3xl mx-auto px-4 pt-4 pb-24 md:pb-12 space-y-5">
+<!-- Page Title & Monthly Summary Pill -->
+<div class="flex items-center justify-between">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Transactions</h1>
+<div class="px-3 py-1 rounded-full bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/80 shadow-sm flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dec Total:</span>
+<span class="font-label-lg text-label-lg text-primary tabular-nums">RM 251.70</span>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/50 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container shadow-sm transition-all" id="transaction-search" placeholder="Search expenses, notes..." type="search"/>
+</div>
+<!-- Horizontal Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filter-chips">
+<button class="filter-chip shrink-0 h-9 px-3.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center gap-1.5 shadow-sm active:scale-98 transition-all duration-200" data-filter="month" type="button">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+<span>Dec 2026</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button class="filter-chip shrink-0 h-9 px-3.5 rounded-full bg-surface-container-lowest/70 backdrop-blur-md border border-outline-variant/40 text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 hover:bg-surface-container active:scale-98 transition-all duration-200" data-filter="category" type="button">
+<span>All Categories</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button class="filter-chip shrink-0 h-9 px-3.5 rounded-full bg-surface-container-lowest/70 backdrop-blur-md border border-outline-variant/40 text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 hover:bg-surface-container active:scale-98 transition-all duration-200" data-filter="member" type="button">
+<span>All Members</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button class="filter-chip shrink-0 h-9 px-3.5 rounded-full bg-surface-container-lowest/70 backdrop-blur-md border border-outline-variant/40 text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 hover:bg-surface-container active:scale-98 transition-all duration-200" data-filter="payment" type="button">
+<span>Payment</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+<!-- Grouped Day Lists -->
+<div class="space-y-5" id="transactions-container">
+<!-- Group 1: Today, 08/12/2026 -->
+<section class="day-group space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-label-lg text-label-lg text-on-surface-variant">Today, 08/12/2026</h2>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">RM 52.70</span>
+</div>
+<div class="bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/80 rounded-xl shadow-sm divide-y divide-outline-variant/25 overflow-hidden">
+<!-- Row 1 -->
+<div class="transaction-row flex items-center justify-between gap-3 p-4 min-h-[72px] hover:bg-surface-container-lowest/90 active:scale-[0.99] transition-all duration-200 cursor-pointer" data-search="Restoran Ali Maju Dining Mamak DuitNow QR Ahmad">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed/70 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Restoran Ali Maju - Dining &amp; Mamak</p>
+<div class="flex items-center gap-2 mt-0.5 flex-wrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">DuitNow QR</span>
+<span class="text-outline-variant">•</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant font-label-sm text-label-sm">Ahmad</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="font-title-md text-title-md text-on-surface tabular-nums">-RM 18.50</p>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="transaction-row flex items-center justify-between gap-3 p-4 min-h-[72px] hover:bg-surface-container-lowest/90 active:scale-[0.99] transition-all duration-200 cursor-pointer" data-search="99 Speedmart Groceries Touch 'n Go eWallet Siti">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-full bg-primary-fixed/70 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">shopping_basket</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">99 Speedmart - Groceries</p>
+<div class="flex items-center gap-2 mt-0.5 flex-wrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Touch 'n Go eWallet</span>
+<span class="text-outline-variant">•</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/70 text-on-secondary-fixed-variant font-label-sm text-label-sm">Siti</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="font-title-md text-title-md text-on-surface tabular-nums">-RM 34.20</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Group 2: Yesterday, 07/12/2026 -->
+<section class="day-group space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-label-lg text-label-lg text-on-surface-variant">Yesterday, 07/12/2026</h2>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">RM 199.00</span>
+</div>
+<div class="bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/80 rounded-xl shadow-sm divide-y divide-outline-variant/25 overflow-hidden">
+<!-- Row 3 -->
+<div class="transaction-row flex items-center justify-between gap-3 p-4 min-h-[72px] hover:bg-surface-container-lowest/90 active:scale-[0.99] transition-all duration-200 cursor-pointer" data-search="TNB Bill Utilities Bank transfer Ahmad">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed/70 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">TNB Bill - Utilities</p>
+<div class="flex items-center gap-2 mt-0.5 flex-wrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Bank transfer</span>
+<span class="text-outline-variant">•</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant font-label-sm text-label-sm">Ahmad</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="font-title-md text-title-md text-on-surface tabular-nums">-RM 185.00</p>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="transaction-row flex items-center justify-between gap-3 p-4 min-h-[72px] hover:bg-surface-container-lowest/90 active:scale-[0.99] transition-all duration-200 cursor-pointer" data-search="Grab Ride Transport GrabPay Aiman">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-on-surface truncate">Grab Ride - Transport</p>
+<div class="flex items-center gap-2 mt-0.5 flex-wrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">GrabPay</span>
+<span class="text-outline-variant">•</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed-variant font-label-sm text-label-sm">Aiman</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="font-title-md text-title-md text-on-surface tabular-nums">-RM 14.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Empty State (hidden by default) -->
+<div class="hidden bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/80 rounded-xl p-8 text-center space-y-2" id="empty-state">
+<span class="material-symbols-outlined text-[36px] text-on-surface-variant">search_off</span>
+<p class="font-title-md text-title-md text-on-surface">No matching transactions</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Try adjusting your search or filter criteria.</p>
+</div>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-lg shadow-lg dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary dark:text-on-primary rounded-full px-3 py-1.5 active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<span class="text-label-sm font-label-sm mt-0.5">Transactions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]">add_circle</span>
+<span class="text-label-sm font-label-sm mt-0.5">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]">school</span>
+<span class="text-label-sm font-label-sm mt-0.5">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]">more_horiz</span>
+<span class="text-label-sm font-label-sm mt-0.5">More</span>
+</a>
+</nav>
+<script>
+    const searchInput = document.getElementById('transaction-search');
+    const dayGroups = document.querySelectorAll('.day-group');
+    const emptyState = document.getElementById('empty-state');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      let totalVisible = 0;
+
+      dayGroups.forEach(group => {
+        const rows = group.querySelectorAll('.transaction-row');
+        let groupVisible = 0;
+
+        rows.forEach(row => {
+          const text = row.getAttribute('data-search').toLowerCase();
+          if (text.includes(query)) {
+            row.classList.remove('hidden');
+            groupVisible++;
+            totalVisible++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+
+        if (groupVisible === 0) {
+          group.classList.add('hidden');
+        } else {
+          group.classList.remove('hidden');
+        }
+      });
+
+      if (totalVisible === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    });
+
+    const filterChips = document.querySelectorAll('.filter-chip');
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+          c.classList.add('bg-surface-container-lowest/70', 'border', 'border-outline-variant/40', 'text-on-surface-variant');
+        });
+        chip.classList.remove('bg-surface-container-lowest/70', 'border', 'border-outline-variant/40', 'text-on-surface-variant');
+        chip.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+      });
+    });
+  </script>
+</body></html>

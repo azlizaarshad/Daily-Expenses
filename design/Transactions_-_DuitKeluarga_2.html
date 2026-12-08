@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transactions — DuitKeluarga</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#001d31",
+            "error": "#ba1a1a",
+            "on-background": "#181c1c",
+            "inverse-surface": "#2d3130",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eef1f0",
+            "primary-fixed-dim": "#80d5cb",
+            "tertiary-fixed-dim": "#ffb598",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#d7dbd9",
+            "background": "#f7faf8",
+            "surface": "#f7faf8",
+            "on-error-container": "#93000a",
+            "tertiary": "#7f4025",
+            "primary-container": "#0f766e",
+            "tertiary-fixed": "#ffdbce",
+            "surface-tint": "#006a63",
+            "surface-bright": "#f7faf8",
+            "on-surface-variant": "#3e4947",
+            "secondary-fixed": "#cce5ff",
+            "outline-variant": "#bdc9c6",
+            "secondary": "#006398",
+            "on-primary-fixed-variant": "#00504a",
+            "on-tertiary-fixed-variant": "#72361b",
+            "surface-container-high": "#e5e9e7",
+            "on-surface": "#181c1c",
+            "surface-container-low": "#f1f4f3",
+            "surface-container": "#ebefed",
+            "on-primary-fixed": "#00201d",
+            "status-on-track": "#059669",
+            "on-tertiary-container": "#ffe5db",
+            "status-over-budget": "#DC2626",
+            "secondary-fixed-dim": "#93ccff",
+            "surface-variant": "#e0e3e1",
+            "on-secondary": "#ffffff",
+            "outline": "#6e7977",
+            "primary-fixed": "#9cf2e8",
+            "on-primary-container": "#a3faef",
+            "on-secondary-fixed-variant": "#004b73",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#80d5cb",
+            "on-tertiary-fixed": "#370e00",
+            "status-watch": "#D97706",
+            "on-secondary-container": "#00476e",
+            "surface-container-highest": "#e0e3e1",
+            "tertiary-container": "#9c573a",
+            "primary": "#005c55",
+            "status-almost-full": "#EA580C",
+            "secondary-container": "#5bb8fe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen bg-gradient-to-br from-background via-surface-container-low to-primary-fixed/25 text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="max-w-5xl mx-auto flex justify-between items-center w-full px-4 h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">family_restroom</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight leading-none">DuitKeluarga</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">Keluarga Ahmad</span>
+</div>
+</div>
+<!-- Desktop Navigation Cluster -->
+<nav class="hidden md:flex items-center gap-1">
+<a class="px-3 py-2 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">Home</a>
+<a class="px-3 py-2 rounded-full text-label-lg font-label-lg bg-primary-container text-on-primary-container font-bold transition-all duration-200" href="#">Transactions</a>
+<a class="px-3 py-2 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">Add</a>
+<a class="px-3 py-2 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">Learn</a>
+<a class="px-3 py-2 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200" href="#">More</a>
+</nav>
+<!-- Trailing Admin Badge -->
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/25 text-primary text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+          Admin
+        </span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-5xl mx-auto px-4 pt-5 pb-24 md:pb-12 space-y-5">
+<!-- Page Title & Monthly Summary Bento -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+<div class="md:col-span-5 flex flex-col justify-center">
+<h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">Transactions</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-0.5">Track every ringgit across Keluarga Ahmad</p>
+</div>
+<div class="md:col-span-7 grid grid-cols-3 gap-3">
+<div class="bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 shadow-sm rounded-xl p-3.5 flex flex-col justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Dec Total</span>
+<span class="text-title-md font-title-md text-on-surface tabular-nums mt-1">RM 2,485.60</span>
+</div>
+<div class="bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 shadow-sm rounded-xl p-3.5 flex flex-col justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Entries</span>
+<span class="text-title-md font-title-md text-primary tabular-nums mt-1">24 items</span>
+</div>
+<div class="bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 shadow-sm rounded-xl p-3.5 flex flex-col justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Daily Avg</span>
+<span class="text-title-md font-title-md text-status-on-track tabular-nums mt-1">RM 80.18</span>
+</div>
+</div>
+</section>
+<!-- Search Bar & Horizontal Filter Chips -->
+<section class="space-y-3">
+<!-- Search Input -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full h-12 pl-11 pr-10 rounded-xl bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/60 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent shadow-sm transition-all" id="searchInput" placeholder="Search expenses, notes..." type="text"/>
+<button aria-label="Clear search" class="hidden absolute right-3 w-7 h-7 rounded-full items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all" id="clearSearchBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Horizontal Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filterChips">
+<button class="filter-chip shrink-0 h-9 px-3.5 rounded-full bg-primary-container text-on-primary text-label-md font-label-md inline-flex items-center gap-1.5 shadow-sm active:scale-98 transition-all" data-filter="month" type="button">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+          Dec 2024
+        </button>
+<button class="filter-chip shrink-0 h-9 px-3.5 rounded-full bg-surface-container-lowest/60 backdrop-blur-md border border-outline-variant/50 text-on-surface-variant text-label-md font-label-md inline-flex items-center gap-1.5 hover:bg-surface-container-lowest active:scale-98 transition-all" data-filter="category" type="button">
+<span class="material-symbols-outlined text-[16px]">category</span>
+          All Categories
+        </button>
+<button class="filter-chip shrink-0 h-9 px-3.5 rounded-full bg-surface-container-lowest/60 backdrop-blur-md border border-outline-variant/50 text-on-surface-variant text-label-md font-label-md inline-flex items-center gap-1.5 hover:bg-surface-container-lowest active:scale-98 transition-all" data-filter="member" type="button">
+<span class="material-symbols-outlined text-[16px]">group</span>
+          All Members
+        </button>
+<button class="filter-chip shrink-0 h-9 px-3.5 rounded-full bg-surface-container-lowest/60 backdrop-blur-md border border-outline-variant/50 text-on-surface-variant text-label-md font-label-md inline-flex items-center gap-1.5 hover:bg-surface-container-lowest active:scale-98 transition-all" data-filter="payment" type="button">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+          Payment Method
+        </button>
+</div>
+</section>
+<!-- Grouped-by-Day Expense List -->
+<section class="space-y-5" id="transactionsList">
+<!-- Day Group: 18/12/2024 -->
+<div class="day-group space-y-2.5">
+<div class="sticky top-16 z-20 flex items-center justify-between py-1.5 px-1 bg-background/80 backdrop-blur-sm">
+<span class="text-label-lg font-label-lg text-on-surface">18/12/2024</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">RM 198.40</span>
+</div>
+<div class="bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 shadow-sm rounded-xl divide-y divide-outline-variant/30 overflow-hidden">
+<!-- Item 1 -->
+<div class="transaction-item flex items-center justify-between gap-3 p-3.5 min-h-[64px] hover:bg-surface-container-lowest/90 transition-colors" data-search="Restoran Pelita Nasi Kandar Dining &amp; Mamak DuitNow QR Ahmad">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed/60 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<p class="text-body-md font-body-md font-semibold text-on-surface truncate">Restoran Pelita Nasi Kandar</p>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant text-label-sm font-label-sm">Ahmad</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Dining &amp; Mamak • DuitNow QR</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="text-body-md font-body-md font-semibold text-on-surface tabular-nums">-RM 32.50</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="transaction-item flex items-center justify-between gap-3 p-3.5 min-h-[64px] hover:bg-surface-container-lowest/90 transition-colors" data-search="Jaya Grocer Groceries GrabPay Siti">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<p class="text-body-md font-body-md font-semibold text-on-surface truncate">Jaya Grocer</p>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/70 text-on-secondary-fixed-variant text-label-sm font-label-sm">Siti</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Groceries • GrabPay</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="text-body-md font-body-md font-semibold text-on-surface tabular-nums">-RM 165.90</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Day Group: 17/12/2024 -->
+<div class="day-group space-y-2.5">
+<div class="sticky top-16 z-20 flex items-center justify-between py-1.5 px-1 bg-background/80 backdrop-blur-sm">
+<span class="text-label-lg font-label-lg text-on-surface">17/12/2024</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">RM 243.50</span>
+</div>
+<div class="bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 shadow-sm rounded-xl divide-y divide-outline-variant/30 overflow-hidden">
+<!-- Item 3 -->
+<div class="transaction-item flex items-center justify-between gap-3 p-3.5 min-h-[64px] hover:bg-surface-container-lowest/90 transition-colors" data-search="Tenaga Nasional (TNB) Utilities Bank transfer Ahmad">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed/70 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<p class="text-body-md font-body-md font-semibold text-on-surface truncate">Tenaga Nasional (TNB)</p>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant text-label-sm font-label-sm">Ahmad</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Utilities • Bank transfer</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="text-body-md font-body-md font-semibold text-on-surface tabular-nums">-RM 188.50</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="transaction-item flex items-center justify-between gap-3 p-3.5 min-h-[64px] hover:bg-surface-container-lowest/90 transition-colors" data-search="Petronas Setel Transport Touch 'n Go eWallet Aiman">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<p class="text-body-md font-body-md font-semibold text-on-surface truncate">Petronas Setel</p>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed-variant text-label-sm font-label-sm">Aiman</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Transport • Touch 'n Go eWallet</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="text-body-md font-body-md font-semibold text-on-surface tabular-nums">-RM 55.00</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Day Group: 15/12/2024 -->
+<div class="day-group space-y-2.5">
+<div class="sticky top-16 z-20 flex items-center justify-between py-1.5 px-1 bg-background/80 backdrop-blur-sm">
+<span class="text-label-lg font-label-lg text-on-surface">15/12/2024</span>
+<span class="text-label-md font-label-md text-on-surface-variant tabular-nums">RM 142.20</span>
+</div>
+<div class="bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 shadow-sm rounded-xl divide-y divide-outline-variant/30 overflow-hidden">
+<!-- Item 5 -->
+<div class="transaction-item flex items-center justify-between gap-3 p-3.5 min-h-[64px] hover:bg-surface-container-lowest/90 transition-colors" data-search="Lotus's Ampang Groceries DuitNow QR Siti">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<p class="text-body-md font-body-md font-semibold text-on-surface truncate">Lotus's Ampang</p>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/70 text-on-secondary-fixed-variant text-label-sm font-label-sm">Siti</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Groceries • DuitNow QR</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="text-body-md font-body-md font-semibold text-on-surface tabular-nums">-RM 124.20</p>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="transaction-item flex items-center justify-between gap-3 p-3.5 min-h-[64px] hover:bg-surface-container-lowest/90 transition-colors" data-search="Kopitiam Bangsar Dining &amp; Mamak Touch 'n Go eWallet Aiman">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed/60 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<p class="text-body-md font-body-md font-semibold text-on-surface truncate">Kopitiam Bangsar</p>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed-variant text-label-sm font-label-sm">Aiman</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">Dining &amp; Mamak • Touch 'n Go eWallet</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="text-body-md font-body-md font-semibold text-on-surface tabular-nums">-RM 18.00</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Empty State (hidden by default) -->
+<div class="hidden bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 shadow-sm rounded-xl p-8 text-center" id="emptyState">
+<div class="w-12 h-12 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center mx-auto mb-3">
+<span class="material-symbols-outlined">search_off</span>
+</div>
+<p class="text-title-md font-title-md text-on-surface">No matching expenses</p>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Try searching for a different merchant, category, or member.</p>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-lg shadow-lg dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 rounded-full hover:bg-surface-container active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary dark:text-on-primary rounded-full px-3 py-1.5 active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="text-label-sm font-label-sm mt-0.5">Transactions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 rounded-full hover:bg-surface-container active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-label-sm font-label-sm mt-0.5">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 rounded-full hover:bg-surface-container active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="text-label-sm font-label-sm mt-0.5">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 rounded-full hover:bg-surface-container active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="text-label-sm font-label-sm mt-0.5">More</span>
+</a>
+</nav>
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const items = document.querySelectorAll('.transaction-item');
+    const dayGroups = document.querySelectorAll('.day-group');
+    const emptyState = document.getElementById('emptyState');
+    const filterChips = document.querySelectorAll('.filter-chip');
+
+    function filterTransactions() {
+      const query = searchInput.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle('hidden', query.length === 0);
+      clearSearchBtn.classList.toggle('flex', query.length > 0);
+
+      let totalVisible = 0;
+
+      dayGroups.forEach(group => {
+        const groupItems = group.querySelectorAll('.transaction-item');
+        let groupVisible = 0;
+
+        groupItems.forEach(item => {
+          const text = item.getAttribute('data-search').toLowerCase();
+          const match = text.includes(query);
+          item.classList.toggle('hidden', !match);
+          if (match) {
+            groupVisible++;
+            totalVisible++;
+          }
+        });
+
+        group.classList.toggle('hidden', groupVisible === 0);
+      });
+
+      emptyState.classList.toggle('hidden', totalVisible > 0);
+    }
+
+    searchInput.addEventListener('input', filterTransactions);
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      filterTransactions();
+      searchInput.focus();
+    });
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          c.classList.add('bg-surface-container-lowest/60', 'backdrop-blur-md', 'border', 'border-outline-variant/50', 'text-on-surface-variant');
+        });
+        chip.classList.remove('bg-surface-container-lowest/60', 'backdrop-blur-md', 'border', 'border-outline-variant/50', 'text-on-surface-variant');
+        chip.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+      });
+    });
+  </script>
+</body></html>

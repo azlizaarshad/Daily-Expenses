@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Expense - DuitKeluarga</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#001d31",
+            "error": "#ba1a1a",
+            "on-background": "#181c1c",
+            "inverse-surface": "#2d3130",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eef1f0",
+            "primary-fixed-dim": "#80d5cb",
+            "tertiary-fixed-dim": "#ffb598",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#d7dbd9",
+            "background": "#f7faf8",
+            "surface": "#f7faf8",
+            "on-error-container": "#93000a",
+            "tertiary": "#7f4025",
+            "primary-container": "#0f766e",
+            "tertiary-fixed": "#ffdbce",
+            "surface-tint": "#006a63",
+            "surface-bright": "#f7faf8",
+            "on-surface-variant": "#3e4947",
+            "secondary-fixed": "#cce5ff",
+            "outline-variant": "#bdc9c6",
+            "secondary": "#006398",
+            "on-primary-fixed-variant": "#00504a",
+            "on-tertiary-fixed-variant": "#72361b",
+            "surface-container-high": "#e5e9e7",
+            "on-surface": "#181c1c",
+            "surface-container-low": "#f1f4f3",
+            "surface-container": "#ebefed",
+            "on-primary-fixed": "#00201d",
+            "status-on-track": "#059669",
+            "on-tertiary-container": "#ffe5db",
+            "status-over-budget": "#DC2626",
+            "secondary-fixed-dim": "#93ccff",
+            "surface-variant": "#e0e3e1",
+            "on-secondary": "#ffffff",
+            "outline": "#6e7977",
+            "primary-fixed": "#9cf2e8",
+            "on-primary-container": "#a3faef",
+            "on-secondary-fixed-variant": "#004b73",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#80d5cb",
+            "on-tertiary-fixed": "#370e00",
+            "status-watch": "#D97706",
+            "on-secondary-container": "#00476e",
+            "surface-container-highest": "#e0e3e1",
+            "tertiary-container": "#9c573a",
+            "primary": "#005c55",
+            "status-almost-full": "#EA580C",
+            "secondary-container": "#5bb8fe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 4px 20px -2px rgba(15, 118, 110, 0.06);
+    }
+    .glass-sheet {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.08);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gradient-to-br from-surface via-surface-container-low to-primary-fixed/30 text-on-surface min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 w-full bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="max-w-2xl mx-auto flex justify-between items-center w-full px-4 h-16">
+<div class="flex items-center gap-3">
+<a aria-label="Close" class="flex items-center justify-center w-11 h-11 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">close</span>
+</a>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Add Expense</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm border border-primary/15">
+          MYR
+        </span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-2xl mx-auto px-4 pt-4 pb-24 md:pb-10 space-y-4">
+<!-- Frosted Glass Amount Card -->
+<section class="glass-card rounded-xl p-5 flex flex-col items-center justify-center text-center relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-primary-fixed/40 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-secondary-fixed/40 blur-2xl pointer-events-none"></div>
+<span class="font-label-md text-label-md text-on-surface-variant mb-1">Amount Spent</span>
+<div class="flex items-baseline justify-center gap-2">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">RM</span>
+<span class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface tabular-nums tracking-tight" id="amount-display">24.50</span>
+</div>
+</section>
+<!-- Category Chips (Horizontal Scrollable) -->
+<section class="space-y-2">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-label-lg text-label-lg text-on-surface">Category</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Swipe for more</span>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-chips">
+<button class="chip-btn shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md active:scale-98 transition-all duration-200 shadow-sm" data-chip="category" type="button">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+<span>Dining &amp; Mamak</span>
+</button>
+<button class="chip-btn shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-surface-container-lowest/60 border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container font-label-md text-label-md active:scale-98 transition-all duration-200" data-chip="category" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_basket</span>
+<span>Groceries</span>
+</button>
+<button class="chip-btn shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-surface-container-lowest/60 border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container font-label-md text-label-md active:scale-98 transition-all duration-200" data-chip="category" type="button">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+<span>Transport</span>
+</button>
+<button class="chip-btn shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-surface-container-lowest/60 border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container font-label-md text-label-md active:scale-98 transition-all duration-200" data-chip="category" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Utilities</span>
+</button>
+<button class="chip-btn shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-surface-container-lowest/60 border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container font-label-md text-label-md active:scale-98 transition-all duration-200" data-chip="category" type="button">
+<span class="material-symbols-outlined text-[18px]">school</span>
+<span>Education</span>
+</button>
+<button class="chip-btn shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-surface-container-lowest/60 border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container font-label-md text-label-md active:scale-98 transition-all duration-200" data-chip="category" type="button">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+<span>Health</span>
+</button>
+</div>
+</section>
+<!-- Payment Method Chips -->
+<section class="space-y-2">
+<div class="px-1">
+<h2 class="font-label-lg text-label-lg text-on-surface">Payment Method</h2>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="payment-chips">
+<button class="chip-btn shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md active:scale-98 transition-all duration-200 shadow-sm" data-chip="payment" type="button">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+<span>DuitNow QR</span>
+</button>
+<button class="chip-btn shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-surface-container-lowest/60 border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container font-label-md text-label-md active:scale-98 transition-all duration-200" data-chip="payment" type="button">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+<span>Touch 'n Go eWallet</span>
+</button>
+<button class="chip-btn shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-surface-container-lowest/60 border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container font-label-md text-label-md active:scale-98 transition-all duration-200" data-chip="payment" type="button">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>GrabPay</span>
+</button>
+<button class="chip-btn shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-surface-container-lowest/60 border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container font-label-md text-label-md active:scale-98 transition-all duration-200" data-chip="payment" type="button">
+<span class="material-symbols-outlined text-[18px]">local_atm</span>
+<span>Cash</span>
+</button>
+</div>
+</section>
+<!-- Date & Spender Selectors + Note Input -->
+<section class="glass-card rounded-xl p-4 space-y-3">
+<div class="grid grid-cols-2 gap-3">
+<!-- Date Selector -->
+<div class="space-y-1">
+<label class="block font-label-sm text-label-sm text-on-surface-variant" for="expense-date">Date</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-primary absolute left-3 pointer-events-none">calendar_today</span>
+<input class="w-full h-11 pl-9 pr-3 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-on-surface font-body-md text-body-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer" id="expense-date" readonly="" type="text" value="14/05/2025"/>
+</div>
+</div>
+<!-- Spender Selector -->
+<div class="space-y-1">
+<label class="block font-label-sm text-label-sm text-on-surface-variant" for="expense-spender">Spender</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-primary absolute left-3 pointer-events-none">person</span>
+<select class="w-full h-11 pl-9 pr-8 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary appearance-none cursor-pointer" id="expense-spender">
+<option selected="" value="Ahmad">Ahmad</option>
+<option value="Aisyah">Aisyah</option>
+<option value="Hakim">Hakim</option>
+<option value="Siti">Siti</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Note Input -->
+<div class="space-y-1">
+<label class="block font-label-sm text-label-sm text-on-surface-variant" for="expense-note">Note</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-primary absolute left-3 pointer-events-none">edit_note</span>
+<input class="w-full h-11 pl-9 pr-3 rounded-lg bg-surface-container-lowest/80 border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="expense-note" placeholder="Add a note..." type="text" value="Nasi Lemak &amp; Teh Tarik"/>
+</div>
+</div>
+</section>
+<!-- Custom Numeric Keypad -->
+<section class="glass-card rounded-xl p-3">
+<div class="grid grid-cols-3 gap-2">
+<button class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface font-headline-sm text-headline-sm tabular-nums active:scale-95 transition-all duration-150" data-key="1" type="button">1</button>
+<button class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface font-headline-sm text-headline-sm tabular-nums active:scale-95 transition-all duration-150" data-key="2" type="button">2</button>
+<button class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface font-headline-sm text-headline-sm tabular-nums active:scale-95 transition-all duration-150" data-key="3" type="button">3</button>
+<button class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface font-headline-sm text-headline-sm tabular-nums active:scale-95 transition-all duration-150" data-key="4" type="button">4</button>
+<button class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface font-headline-sm text-headline-sm tabular-nums active:scale-95 transition-all duration-150" data-key="5" type="button">5</button>
+<button class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface font-headline-sm text-headline-sm tabular-nums active:scale-95 transition-all duration-150" data-key="6" type="button">6</button>
+<button class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface font-headline-sm text-headline-sm tabular-nums active:scale-95 transition-all duration-150" data-key="7" type="button">7</button>
+<button class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface font-headline-sm text-headline-sm tabular-nums active:scale-95 transition-all duration-150" data-key="8" type="button">8</button>
+<button class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface font-headline-sm text-headline-sm tabular-nums active:scale-95 transition-all duration-150" data-key="9" type="button">9</button>
+<button class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface font-headline-sm text-headline-sm tabular-nums active:scale-95 transition-all duration-150" data-key="." type="button">.</button>
+<button class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface font-headline-sm text-headline-sm tabular-nums active:scale-95 transition-all duration-150" data-key="0" type="button">0</button>
+<button aria-label="Backspace" class="keypad-btn h-12 rounded-lg bg-surface-container-lowest/70 hover:bg-surface-container text-on-surface-variant flex items-center justify-center active:scale-95 transition-all duration-150" data-key="backspace" type="button">
+<span class="material-symbols-outlined">backspace</span>
+</button>
+</div>
+</section>
+<!-- Full-Width Teal Save Expense Button -->
+<section class="pt-1">
+<button class="w-full h-12 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md active:scale-98 transition-all duration-200" id="save-expense-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Save Expense</span>
+</button>
+</section>
+</main>
+<!-- Toast Notification -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface font-label-md text-label-md shadow-lg" id="toast">
+<span class="material-symbols-outlined text-status-on-track text-[18px]">check_circle</span>
+<span>Expense saved to DuitKeluarga!</span>
+</div>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 bg-surface/90 backdrop-blur-lg shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<span class="font-label-sm text-label-sm">Transactions</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-3 py-1.5 active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-label-sm text-label-sm">Add</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]">school</span>
+<span class="font-label-sm text-label-sm">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-on-surface active:scale-98 transition-all duration-200 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]">more_horiz</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const amountDisplay = document.getElementById('amount-display');
+      let amountStr = '24.50';
+
+      document.querySelectorAll('.keypad-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-key');
+          if (key === 'backspace') {
+            amountStr = amountStr.length > 1 ? amountStr.slice(0, -1) : '0';
+          } else if (key === '.') {
+            if (!amountStr.includes('.')) {
+              amountStr += '.';
+            }
+          } else {
+            if (amountStr === '0') {
+              amountStr = key;
+            } else {
+              const parts = amountStr.split('.');
+              if (parts[1] && parts[1].length >= 2) return;
+              if (amountStr.length >= 9) return;
+              amountStr += key;
+            }
+          }
+          amountDisplay.textContent = amountStr;
+        });
+      });
+
+      function setupChipGroup(containerId) {
+        const container = document.getElementById(containerId);
+        const buttons = container.querySelectorAll('.chip-btn');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => {
+              b.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+              b.classList.add('bg-surface-container-lowest/60', 'border', 'border-outline-variant/60', 'text-on-surface-variant');
+            });
+            btn.classList.remove('bg-surface-container-lowest/60', 'border', 'border-outline-variant/60', 'text-on-surface-variant');
+            btn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+          });
+        });
+      }
+
+      setupChipGroup('category-chips');
+      setupChipGroup('payment-chips');
+
+      const saveBtn = document.getElementById('save-expense-btn');
+      const toast = document.getElementById('toast');
+      saveBtn.addEventListener('click', () => {
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      });
+    })();
+  </script>
+</body></html>

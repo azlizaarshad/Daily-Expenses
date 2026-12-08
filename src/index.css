@@ -1,0 +1,340 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: var(--dk-primary);
+  --color-primary-container: var(--dk-primary-container);
+  --color-on-primary: var(--dk-on-primary);
+  --color-on-primary-container: var(--dk-on-primary-container);
+  --color-primary-fixed: var(--dk-primary-fixed);
+  --color-primary-fixed-dim: var(--dk-primary-fixed-dim);
+  --color-on-primary-fixed: var(--dk-on-primary-fixed);
+  --color-on-primary-fixed-variant: var(--dk-on-primary-fixed-variant);
+  --color-inverse-primary: var(--dk-inverse-primary);
+
+  --color-secondary: var(--dk-secondary);
+  --color-secondary-container: var(--dk-secondary-container);
+  --color-on-secondary: var(--dk-on-secondary);
+  --color-on-secondary-container: var(--dk-on-secondary-container);
+  --color-secondary-fixed: var(--dk-secondary-fixed);
+  --color-secondary-fixed-dim: var(--dk-secondary-fixed-dim);
+  --color-on-secondary-fixed: var(--dk-on-secondary-fixed);
+  --color-on-secondary-fixed-variant: var(--dk-on-secondary-fixed-variant);
+
+  --color-tertiary: var(--dk-tertiary);
+  --color-tertiary-container: var(--dk-tertiary-container);
+  --color-on-tertiary: var(--dk-on-tertiary);
+  --color-on-tertiary-container: var(--dk-on-tertiary-container);
+  --color-tertiary-fixed: var(--dk-tertiary-fixed);
+  --color-tertiary-fixed-dim: var(--dk-tertiary-fixed-dim);
+  --color-on-tertiary-fixed: var(--dk-on-tertiary-fixed);
+  --color-on-tertiary-fixed-variant: var(--dk-on-tertiary-fixed-variant);
+
+  --color-background: var(--dk-background);
+  --color-on-background: var(--dk-on-background);
+  --color-surface: var(--dk-surface);
+  --color-surface-bright: var(--dk-surface-bright);
+  --color-surface-dim: var(--dk-surface-dim);
+  --color-surface-container-lowest: var(--dk-surface-container-lowest);
+  --color-surface-container-low: var(--dk-surface-container-low);
+  --color-surface-container: var(--dk-surface-container);
+  --color-surface-container-high: var(--dk-surface-container-high);
+  --color-surface-container-highest: var(--dk-surface-container-highest);
+  --color-surface-variant: var(--dk-surface-variant);
+  --color-on-surface: var(--dk-on-surface);
+  --color-on-surface-variant: var(--dk-on-surface-variant);
+  --color-outline: var(--dk-outline);
+  --color-outline-variant: var(--dk-outline-variant);
+  --color-inverse-surface: var(--dk-inverse-surface);
+  --color-inverse-on-surface: var(--dk-inverse-on-surface);
+  --color-surface-tint: var(--dk-surface-tint);
+
+  --color-error: var(--dk-error);
+  --color-on-error: var(--dk-on-error);
+  --color-error-container: var(--dk-error-container);
+  --color-on-error-container: var(--dk-on-error-container);
+
+  --color-status-on-track: var(--dk-status-on-track);
+  --color-status-watch: var(--dk-status-watch);
+  --color-status-almost-full: var(--dk-status-almost-full);
+  --color-status-over-budget: var(--dk-status-over-budget);
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --dk-primary: #005c55;
+  --dk-primary-container: #0f766e;
+  --dk-on-primary: #ffffff;
+  --dk-on-primary-container: #a3faef;
+  --dk-primary-fixed: #9cf2e8;
+  --dk-primary-fixed-dim: #80d5cb;
+  --dk-on-primary-fixed: #00201d;
+  --dk-on-primary-fixed-variant: #00504a;
+  --dk-inverse-primary: #80d5cb;
+
+  --dk-secondary: #006398;
+  --dk-secondary-container: #5bb8fe;
+  --dk-on-secondary: #ffffff;
+  --dk-on-secondary-container: #00476e;
+  --dk-secondary-fixed: #cce5ff;
+  --dk-secondary-fixed-dim: #93ccff;
+  --dk-on-secondary-fixed: #001d31;
+  --dk-on-secondary-fixed-variant: #004b73;
+
+  --dk-tertiary: #7f4025;
+  --dk-tertiary-container: #9c573a;
+  --dk-on-tertiary: #ffffff;
+  --dk-on-tertiary-container: #ffe5db;
+  --dk-tertiary-fixed: #ffdbce;
+  --dk-tertiary-fixed-dim: #ffb598;
+  --dk-on-tertiary-fixed: #370e00;
+  --dk-on-tertiary-fixed-variant: #72361b;
+
+  --dk-background: #f7faf8;
+  --dk-on-background: #181c1c;
+  --dk-surface: #f7faf8;
+  --dk-surface-bright: #f7faf8;
+  --dk-surface-dim: #d7dbd9;
+  --dk-surface-container-lowest: #ffffff;
+  --dk-surface-container-low: #f1f4f3;
+  --dk-surface-container: #ebefed;
+  --dk-surface-container-high: #e5e9e7;
+  --dk-surface-container-highest: #e0e3e1;
+  --dk-surface-variant: #e0e3e1;
+  --dk-on-surface: #181c1c;
+  --dk-on-surface-variant: #3e4947;
+  --dk-outline: #6e7977;
+  --dk-outline-variant: #bdc9c6;
+  --dk-inverse-surface: #2d3130;
+  --dk-inverse-on-surface: #eef1f0;
+  --dk-surface-tint: #006a63;
+
+  --dk-error: #ba1a1a;
+  --dk-on-error: #ffffff;
+  --dk-error-container: #ffdad6;
+  --dk-on-error-container: #93000a;
+
+  --dk-status-on-track: #059669;
+  --dk-status-watch: #D97706;
+  --dk-status-almost-full: #EA580C;
+  --dk-status-over-budget: #DC2626;
+}
+
+.dark {
+  --dk-primary: #80d5cb;
+  --dk-primary-container: #0f766e;
+  --dk-on-primary: #003732;
+  --dk-on-primary-container: #e0fdf9;
+  --dk-primary-fixed: #114b46;
+  --dk-primary-fixed-dim: #1d5e58;
+  --dk-on-primary-fixed: #b8f5ee;
+  --dk-on-primary-fixed-variant: #9cf2e8;
+  --dk-inverse-primary: #005c55;
+
+  --dk-secondary: #7cc4ff;
+  --dk-secondary-container: #004b73;
+  --dk-on-secondary: #003351;
+  --dk-on-secondary-container: #cce5ff;
+  --dk-secondary-fixed: #0d3a58;
+  --dk-secondary-fixed-dim: #1c4e70;
+  --dk-on-secondary-fixed: #d4ebff;
+  --dk-on-secondary-fixed-variant: #93ccff;
+
+  --dk-tertiary: #ffb598;
+  --dk-tertiary-container: #72361b;
+  --dk-on-tertiary: #4e1f09;
+  --dk-on-tertiary-container: #ffdbce;
+  --dk-tertiary-fixed: #4d2412;
+  --dk-tertiary-fixed-dim: #66331c;
+  --dk-on-tertiary-fixed: #ffe5db;
+  --dk-on-tertiary-fixed-variant: #ffb598;
+
+  --dk-background: #0f1514;
+  --dk-on-background: #e6ecea;
+  --dk-surface: #0f1514;
+  --dk-surface-bright: #1a2221;
+  --dk-surface-dim: #0b100f;
+  --dk-surface-container-lowest: #161e1d;
+  --dk-surface-container-low: #1b2423;
+  --dk-surface-container: #202a29;
+  --dk-surface-container-high: #283332;
+  --dk-surface-container-highest: #313d3b;
+  --dk-surface-variant: #2b3634;
+  --dk-on-surface: #e6ecea;
+  --dk-on-surface-variant: #a6b4b1;
+  --dk-outline: #798784;
+  --dk-outline-variant: #374442;
+  --dk-inverse-surface: #e6ecea;
+  --dk-inverse-on-surface: #181c1c;
+  --dk-surface-tint: #80d5cb;
+
+  --dk-error: #ffb4ab;
+  --dk-on-error: #690005;
+  --dk-error-container: #5e1114;
+  --dk-on-error-container: #ffdad6;
+
+  --dk-status-on-track: #34d399;
+  --dk-status-watch: #fbbf24;
+  --dk-status-almost-full: #fb923c;
+  --dk-status-over-budget: #f87171;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--dk-background);
+    color: var(--dk-on-surface);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+
+.dk-app-bg {
+  background: linear-gradient(145deg, #f7faf8 0%, #eff5f3 50%, #e5f5f2 100%);
+}
+
+.dark .dk-app-bg {
+  background: linear-gradient(145deg, #0d1312 0%, #111b19 52%, #0e211f 100%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 4px 20px -2px rgba(15, 118, 110, 0.06);
+}
+
+.dark .glass-card {
+  background: rgba(24, 34, 33, 0.78);
+  border: 1px solid rgba(128, 213, 203, 0.14);
+  box-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.35);
+}
+
+.glass-card-elevated {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.08);
+}
+
+.dark .glass-card-elevated {
+  background: rgba(28, 40, 39, 0.86);
+  border: 1px solid rgba(128, 213, 203, 0.18);
+  box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.45);
+}
+
+.glass-sheet {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 -10px 30px -4px rgba(15, 23, 42, 0.08);
+}
+
+.dark .glass-sheet {
+  background: rgba(22, 31, 30, 0.94);
+  border-top: 1px solid rgba(128, 213, 203, 0.16);
+  box-shadow: 0 -10px 30px -4px rgba(0, 0, 0, 0.45);
+}
+
+.glass-btn {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 118, 110, 0.25);
+}
+
+.dark .glass-btn {
+  background: rgba(28, 40, 39, 0.75);
+  border: 1px solid rgba(128, 213, 203, 0.25);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(15, 118, 110, 0.2);
+}
+
+.dark .glass-pill {
+  background: rgba(22, 31, 30, 0.75);
+  border: 1px solid rgba(128, 213, 203, 0.22);
+}
+
+.glass-alert-watch {
+  background: rgba(217, 119, 6, 0.09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+}
+
+.dark .glass-alert-watch {
+  background: rgba(251, 191, 36, 0.11);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.glass-alert-almost {
+  background: rgba(234, 88, 12, 0.09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(234, 88, 12, 0.28);
+}
+
+.dark .glass-alert-almost {
+  background: rgba(251, 146, 60, 0.12);
+  border: 1px solid rgba(251, 146, 60, 0.32);
+}
+
+.glass-alert-over {
+  background: rgba(220, 38, 38, 0.09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 38, 38, 0.28);
+}
+
+.dark .glass-alert-over {
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.32);
+}
+
+.glass-alert-track {
+  background: rgba(5, 150, 105, 0.09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(5, 150, 105, 0.26);
+}
+
+.dark .glass-alert-track {
+  background: rgba(52, 211, 153, 0.11);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
